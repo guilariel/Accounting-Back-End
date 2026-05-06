@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../AccountingDLL/AccountingDLL.csproj" Id="e87fb8fb-f269-4774-998e-66657912e0d3" />
+  <Project Path="Accounting.csproj" />
+</Solution>
