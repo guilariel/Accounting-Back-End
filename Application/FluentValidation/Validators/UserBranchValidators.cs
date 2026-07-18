@@ -20,12 +20,12 @@ namespace Accounting.Application.FluentValidation.Validators
                 .SetValidator(dtoValidator);
         }
     }
-     public class GetUserBranchQueryValidator : AbstractValidator<GetUserBranchQuery>
+     public class GetUserBranchQueryValidator : AbstractValidator<GetUserBranchRoleQuery>
     {
-        public GetUserBranchQueryValidator(IValidator<string> stringValidator)
+        public GetUserBranchQueryValidator(IValidator<GetUserBranchDto> userBranchDto)
         {
-            RuleFor(x => x.UserName)
-                .SetValidator(stringValidator);
+            RuleFor(x => x.UserBranchDto)
+                .SetValidator(userBranchDto);
         }
     }
      public class ChangeRoleCommandValidator : AbstractValidator<ChangeRoleCommand>

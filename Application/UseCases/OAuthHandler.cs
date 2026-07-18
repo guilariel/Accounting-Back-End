@@ -8,8 +8,8 @@ using System.Text.Json;
 
 namespace Accounting.Application.UseCases
 {
-    public record GoogleOAuthCommand(string Code) : IRequest<string>;
-    public class GoogleOAuthHandler : IRequestHandler<GoogleOAuthCommand, string>
+    public record GoogleOAuthCommand(string Code) : IRequest<OAuthResponseDto>;
+    public class GoogleOAuthHandler : IRequestHandler<GoogleOAuthCommand, OAuthResponseDto>
     {
         private readonly IMediator _mediator;
         private readonly IMapper _mapper;
@@ -25,7 +25,7 @@ namespace Accounting.Application.UseCases
             _mapper = mapper;
             _googleAuth = googleAuth.Value;
         }
-        public async Task<string> Handle(GoogleOAuthCommand request, CancellationToken cancellationToken) 
+        public async Task<OAuthResponseDto> Handle(GoogleOAuthCommand request, CancellationToken cancellationToken) 
         {
             var client = _httpClientFactory.CreateClient();
 
@@ -86,7 +86,13 @@ namespace Accounting.Application.UseCases
 
             var jwt = _jwtService.GenerateToken(user.UserName);
 
-            return jwt;
+            OAuthResponseDto response = new OAuthResponseDto
+            {
+                token = jwt,
+                email = googleUser.email
+            };
+
+            return response;
         }
     }
 }

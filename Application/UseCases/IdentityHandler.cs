@@ -48,8 +48,8 @@ namespace Accounting.Application.UseCases
         public async Task<UserDto> Handle(GetUserByEmailQuery request, CancellationToken cancellationToken)
         {
             IdentityUser? user = await _userManager.FindByEmailAsync(request.Email).GetOrThrowAsync("User not found");
-            List<int> branchId = await _accountingUnitOfWork.UserBranchRepository.GetBranchesIdsByUserIdAsync(user.Id);
-            List<Branch> branch = await _accountingUnitOfWork.BranchRepository.GetAllByIds(branchId);
+            List<int> branchId = await _accountingUnitOfWork.UserBranchRepository.GetBranchesIdsByUserIdAsync(user.Id, cancellationToken);
+            List<Branch> branch = await _accountingUnitOfWork.BranchRepository.GetAllByIds(branchId, cancellationToken);
             List<BranchDto> branchDto = _mapper.Map<List<BranchDto>>(branch);
             return _mapper.Map<UserDto>(user, opt => opt.AfterMap((src, dest) => dest.branches = branchDto));
         }

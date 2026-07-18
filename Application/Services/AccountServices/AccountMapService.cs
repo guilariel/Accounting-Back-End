@@ -1,32 +1,31 @@
 ﻿using Accounting.Application.Dtos;
 using Accounting.Domain;
-using Accounting.Infraestructure.EF;
 using AccountingDLL.DbEntities;
 using AutoMapper;
-using MediatR;
-using System.Security.Principal;
 
-namespace Accounting.Application.Services
+namespace Accounting.Application.Services.AccountServices
 {
-    public interface IAccountService
+    public interface IAccountMapService
     {
-        Task<Account> MapAccount(AccountDto accountDto, int branchId);
+        Task<Account> MapAccount(AddAccountDto accountDto, string parentAccount, int branchId);
+        Task<AccountDto> MapAccountDto(Account account, decimal balance);
+        Task<JournalEntryLinesDto> MapJournalEntryDto(JournalEntryLine journalEntryLine, string branchName, string createdBy, string description, string accountName);
     }
-    public class AccountServices
+    public class AccountMapService : IAccountMapService
     {
         private readonly IMapper _mapper;
         private readonly ISpecification<Account> _accountSpecification;
-        public AccountServices(IMapper mapper, ISpecification<Account> accountSpecification)
+        public AccountMapService(IMapper mapper, ISpecification<Account> accountSpecification)
         {
             _mapper = mapper;
             _accountSpecification = accountSpecification;
         }
-        public async Task<Account> MapAccount(AddAccountDto accountDto, Account parentAccount, int branchId)
+        public async Task<Account> MapAccount(AddAccountDto accountDto, string parentAccount, int branchId)
         {
-            Account account = _mapper.Map<Account>(accountDto);
+            var account = _mapper.Map<Account>(accountDto);
             account.branch_id = branchId;
             if (parentAccount != null)
-                account.parent_account_id = parentAccount.id;
+                account.parent_account_id = parentAccount;
 
             if (!_accountSpecification.IsSatisfiedBy(account))
                 throw new Exception("Account does not satisfy the specification");
@@ -34,23 +33,12 @@ namespace Accounting.Application.Services
         }
         public async Task<AccountDto> MapAccountDto(Account account, decimal balance)
         {
-            AccountDto accountDto = _mapper.Map<AccountDto>(account);
-            accountDto.balance = balance;
+            var accountDto = _mapper.Map<AccountDto>(account);
             return accountDto;
-        }
-        public async Task<ActualBalance> CreateNewBalance(int accountId)
-        {
-            ActualBalance actualBalance = new ActualBalance
-            {
-                account_id = accountId,
-                balance = 0,
-                date = DateTime.UtcNow
-            };
-            return actualBalance;
         }
         public async Task<JournalEntryLinesDto> MapJournalEntryDto(JournalEntryLine journalEntryLine,string branchName, string createdBy, string description,string accountName)
         {
-            JournalEntryLinesDto journalEntryLinesDto = new JournalEntryLinesDto
+            var journalEntryLinesDto = new JournalEntryLinesDto
             {
                 branch_name = branchName,
                 created_by = createdBy,

@@ -6,9 +6,9 @@ namespace Accounting.Application.FluentValidation.Validators
 {
     public class AddCompanyCommandValidator : AbstractValidator<AddCompanyCommand>
     {
-        public AddCompanyCommandValidator(IValidator<AddCompanyDto> dtoValidator)
+        public AddCompanyCommandValidator(IValidator<string> dtoValidator)
         {
-            RuleFor(x => x.CompanyDto)
+            RuleFor(x => x.companyName)
                 .SetValidator(dtoValidator);
         }
     }

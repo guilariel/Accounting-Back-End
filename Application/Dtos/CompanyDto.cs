@@ -15,6 +15,5 @@
     {
         public string name { get; set; }
         public string newName { get; set; }
-        public string cuit { get; set; }
     }
 }

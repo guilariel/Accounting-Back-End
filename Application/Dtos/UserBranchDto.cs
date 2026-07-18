@@ -1,4 +1,6 @@
-﻿namespace Accounting.Application.Dtos
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace Accounting.Application.Dtos
 {
     public class UserBranchDto
     {

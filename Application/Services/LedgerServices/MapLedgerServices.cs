@@ -3,12 +3,16 @@ using AccountingDLL.DbEntities;
 using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 
-namespace Accounting.Application.Services
+namespace Accounting.Application.Services.LedgerServices
 {
-    public class LedgerServices
+    public interface IMapLedgerServices
+    {
+        Task<LedgerEntryDto> MapLedgerEntryDto(LedgerEntry ledgerEntry, Account account, Branch branch, IdentityUser user, JournalEntry journalEntry);
+    }
+    public class MapLedgerServices : IMapLedgerServices
     {
         private readonly IMapper _mapper;
-        public LedgerServices(IMapper mapper)
+        public MapLedgerServices(IMapper mapper)
         {
             _mapper = mapper;
         }

@@ -3,6 +3,7 @@ using AccountingDLL;
 using AccountingDLL.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Accounting.Infraestructure.EF
 {
@@ -37,6 +38,11 @@ namespace Accounting.Infraestructure.EF
         public async Task<int> SaveChangesAsync()
         {
             return await _context.SaveChangesAsync();
+        }
+        public async Task<IDbContextTransaction> BeginTransactionAsync(
+            CancellationToken cancellationToken)
+        {
+            return await _context.Database.BeginTransactionAsync(cancellationToken);
         }
     }
 }

@@ -29,6 +29,21 @@ namespace Accounting.Infraestructure.EF
             modelBuilder.Ignore<IdentityPasskeyData>();
 
             modelBuilder.Entity<Company>().ToTable("company");
+
+            modelBuilder.Entity<JournalEntryLine>()
+    .HasOne(j => j.JournalEntry)
+    .WithMany(e => e.JournalEntryLines)
+    .HasForeignKey(j => j.journal_entry_id);
+
+            modelBuilder.Entity<JournalEntryLine>()
+                .HasOne(j => j.Account)
+                .WithMany(a => a.JournalEntryLines)
+                .HasForeignKey(j => j.account_id);
+
+            modelBuilder.Entity<JournalEntry>()
+                .HasOne(j => j.User)
+                .WithMany()
+                .HasForeignKey(j => j.created_by);
         }
     }
 }

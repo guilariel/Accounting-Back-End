@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Accounting.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/ledger")]
     public class LedgerController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -14,13 +14,13 @@ namespace Accounting.Controllers
         {
             _mediator = mediator;
         }
-        [HttpGet("Get Latest Ledger")]
+        [HttpGet("Latest")]
         public async Task<IActionResult> GetLatestLedger([FromQuery] GetLedgerDto ledgerDto)
         {
             var result = await _mediator.Send(new GetLedgerQuery(ledgerDto));
             return Ok(result);
         }
-        [HttpGet("Get Ledger By Time")]
+        [HttpGet("by-time")]
         public async Task<IActionResult> GetLedgerByTime([FromQuery] GetLedgerByTime getLedgerByTime)
         {
             var result = await _mediator.Send(new GetLedgerByDateQuery(getLedgerByTime));

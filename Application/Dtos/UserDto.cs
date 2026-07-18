@@ -19,4 +19,14 @@ namespace Accounting.Application.Dtos
         public string description { get; set; }
         public bool admin { get; set; }
     }
+
+    public class OAuthResponseDto
+    {
+        public string token { get; set; }
+
+        public string email { get; set; }
+    } 
 }
+
+
+

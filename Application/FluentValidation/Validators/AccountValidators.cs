@@ -1,5 +1,5 @@
 ﻿using Accounting.Application.Dtos;
-using Accounting.Application.UseCases;
+using Accounting.Application.UseCases.AccountHandlers;
 using FluentValidation;
 
 namespace Accounting.Application.FluentValidation.Validators

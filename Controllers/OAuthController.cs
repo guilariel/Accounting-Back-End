@@ -3,6 +3,7 @@ using Accounting.Application.UseCases;
 using Accounting.Domain;
 using AutoMapper;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -46,8 +47,13 @@ namespace Accounting.Controllers
         [HttpGet("callback")]
         public async Task<IActionResult> Callback(string code)
         {
-            var jwt = await _mediator.Send(new GoogleOAuthCommand(code));
-            return Ok(new { token = jwt });
+            OAuthResponseDto result = await _mediator.Send(new GoogleOAuthCommand(code));
+            //return Ok(new { token = jwt });
+            return Redirect(
+                     $"http://localhost:5173/auth-success" +
+    $"?token={Uri.EscapeDataString(result.token)}" +
+    $"&email={Uri.EscapeDataString(result.email)}"
+            );
         }
     }
 }
